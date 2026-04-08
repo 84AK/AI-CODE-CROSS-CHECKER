@@ -229,29 +229,6 @@ function App() {
     }
   }, [activeStudentId, roster, viewMode]);
 
-  const loadDefaultRoster = async () => {
-    try {
-      const response = await fetch('/roster_data.csv')
-      const text = await response.text()
-      const blob = new Blob([text], { type: 'text/csv' })
-      const file = new File([blob], 'roster_data.csv', { type: 'text/csv' })
-      
-      const rosterData = await parseRosterFromExcel(file)
-      const newRoster = rosterData.map((item, index) => ({
-        id: `std_${Date.now()}_${index}`,
-        name: item.name,
-        classGroup: item.classGroup,
-        status: 'none',
-        zipData: null,
-        feedback: null,
-        rating: null,
-        rawRow: item.rawRow
-      }))
-      setRoster(newRoster)
-    } catch (err) {
-      alert('기본 명단 로드 실패')
-    }
-  }
 
   const performEvaluation = async (studentId) => {
     if (!apiKey) return
@@ -380,11 +357,6 @@ function App() {
         </div>
         
         <div className="flex items-center gap-3">
-          {roster.length === 0 && (
-            <button onClick={loadDefaultRoster} className="glass-button px-4 py-2 text-xs flex items-center gap-2 text-blue-400 border-blue-500/20">
-              <Database className="w-4 h-4" /> 기본 명단 불러오기
-            </button>
-          )}
           <button onClick={handleDriveSync} disabled={isSyncing} className={`glass-button px-4 py-2 text-xs flex items-center gap-2 text-indigo-400 border-indigo-500/20 ${isSyncing ? 'animate-pulse' : ''}`}>
             {isSyncing ? <RefreshCw className="w-4 h-4 animate-spin" /> : <CloudSync className="w-4 h-4" />} 구글 드라이브 동기화
           </button>

@@ -1,0 +1,737 @@
+## 과제 제출 기준
+
+- 질문이 8개 이상 있어야 합니다.
+- 결과 설명이 이전보다 더 풍부해야 합니다.
+- 결과 화면에 추가 정보가 들어가야 합니다.
+- 테스트가 끝까지 자연스럽게 동작해야 합니다.
+
+**2. 학생 배포용 `index.html` 완성본**
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나만의 MBTI 테스트</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section id="start-screen" class="screen active">
+      <img src="assets/main.jpg" alt="MBTI 메인 이미지" class="main-image" />
+      <p class="badge">MY CUSTOM TEST</p>
+      <h1>나만의 MBTI 테스트</h1>
+      <p class="intro-text">
+        질문에 답하고, 내 취향과 성향이 담긴 결과를 확인해보세요.
+      </p>
+      <div class="keyword-box">
+        <span>#감성적인</span>
+        <span>#재미있는</span>
+        <span>#나다운</span>
+      </div>
+      <button id="start-btn">테스트 시작하기</button>
+    </section>
+
+    <section id="question-screen" class="screen">
+      <p class="question-label">QUESTION</p>
+      <div class="question-header">
+        <p id="progress-text">1 / 10</p>
+        <div class="progress-bar">
+          <div id="progress-fill"></div>
+        </div>
+      </div>
+      <h2 id="question-text">질문이 들어갈 자리</h2>
+      <p class="question-guide">가장 나답다고 생각하는 선택지를 골라보세요.</p>
+      <div id="answer-buttons" class="answer-buttons"></div>
+    </section>
+
+    <section id="result-screen" class="screen">
+      <p class="badge">YOUR RESULT</p>
+      <h2>테스트 결과</h2>
+      <img id="result-image" src="" alt="결과 이미지" class="result-image" />
+      <h3 id="result-type">ENFP</h3>
+      <p id="result-title">결과 제목</p>
+      <p id="result-description">결과 설명</p>
+      <button id="restart-btn">다시 테스트하기</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+```
+
+**3. 이미지 없이도 예쁘게 보이는 대체 디자인 버전**
+
+이미지가 준비되지 않은 학생도 있으니, 이미지 없이도 완성도 있게 보이도록 이렇게 갈 수 있습니다.
+
+핵심 방향:
+
+- 큰 원형 이니셜 배지 사용
+- 그라데이션 배경
+- 카드형 버튼
+- 결과 화면에 아이콘/문자 강조
+
+예시 CSS:
+
+```css
+body {
+  margin: 0;
+  font-family: "Pretendard", sans-serif;
+  background: radial-gradient(circle at top, #dbeafe, #eff6ff 45%, #f8fafc);
+  color: #1e293b;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  max-width: 680px;
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #dbeafe;
+  border-radius: 28px;
+  padding: 36px;
+  box-shadow: 0 18px 40px rgba(59, 130, 246, 0.12);
+}
+
+.screen.active {
+  display: block;
+}
+
+.badge {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #dbeafe;
+  color: #1d4ed8;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.fake-visual {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #60a5fa, #2563eb);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  font-weight: 800;
+  margin: 0 auto 20px;
+}
+
+button {
+  border: none;
+  border-radius: 16px;
+  padding: 15px 20px;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.answer-buttons button {
+  width: 100%;
+  text-align: left;
+  margin-top: 12px;
+  background: #f8fbff;
+  color: #1e293b;
+  border: 1px solid #bfdbfe;
+}
+```
+
+이미지 대신 HTML에 이런 요소를 넣으면 됩니다.
+
+```html
+<div class="fake-visual">MBTI</div>
+```
+
+결과 화면도 이미지 대신:
+
+```html
+<div class="fake-visual" id="result-badge">ENFP</div>
+```
+
+이렇게 하면 사진이 없어도 충분히 예쁘게 보입니다.
+
+---
+
+**1. 3주차 수업용 압축 버전**
+
+```markdown
+# 3주차: 결과를 더 풍부하게 만들기
+
+## 이번 주 목표
+1주차에 만든 기능, 2주차에 만든 디자인을 바탕으로 MBTI 테스트의 완성도를 더 높입니다.
+
+## 이번 주에 할 일
+1. 질문 수를 8개 이상으로 늘리기
+2. 결과 설명을 더 자세하게 쓰기
+3. 결과 화면에 장점, 주의할 점, 이미지 추가하기
+4. 테스트가 끝까지 자연스럽게 동작하도록 완성하기
+
+## 수정할 파일
+- `index.html`
+- `style.css`
+- `script.js`
+
+## 핵심 수정 포인트
+### 1. 질문 늘리기
+- `questions` 배열에 질문을 더 추가합니다.
+
+### 2. 결과 데이터 늘리기
+- 결과 설명
+- 장점
+- 주의할 점
+- 이미지 경로
+
+### 3. 결과 화면 확장하기
+- 결과 이미지
+- 결과 제목
+- 설명
+- 장점
+- 주의할 점
+
+### 4. JS 연결하기
+- `showResult()` 함수에서 결과 데이터를 더 많이 출력합니다.
+
+## 체크리스트
+- 질문이 8개 이상인가요?
+- 결과 설명이 자세해졌나요?
+- 결과 화면에 이미지가 나오나요?
+- 장점과 주의할 점이 보이나요?
+- 다시하기 버튼이 잘 동작하나요?
+
+## 과제 제출 기준
+- 테스트가 끝까지 동작해야 합니다.
+- 질문 8개 이상
+- 결과 화면 정보 확장
+- 나만의 결과 설명 작성
+```
+
+---
+
+**2. 3주차 학생 배포용 `index.html`**
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>나만의 MBTI 테스트</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section id="start-screen" class="screen active">
+      <img src="assets/main.jpg" alt="MBTI 메인 이미지" class="main-image" />
+      <p class="badge">MY CUSTOM TEST</p>
+      <h1>나만의 MBTI 테스트</h1>
+      <p class="intro-text">
+        질문에 답하고, 내 취향과 성향이 담긴 결과를 확인해보세요.
+      </p>
+      <div class="keyword-box">
+        <span>#감성적인</span>
+        <span>#재미있는</span>
+        <span>#나다운</span>
+      </div>
+      <button id="start-btn">테스트 시작하기</button>
+    </section>
+
+    <section id="question-screen" class="screen">
+      <p class="question-label">QUESTION</p>
+      <div class="question-header">
+        <p id="progress-text">1 / 8</p>
+        <div class="progress-bar">
+          <div id="progress-fill"></div>
+        </div>
+      </div>
+      <h2 id="question-text">질문이 들어갈 자리</h2>
+      <p class="question-guide">가장 나답다고 생각하는 선택지를 골라보세요.</p>
+      <div id="answer-buttons" class="answer-buttons"></div>
+    </section>
+
+    <section id="result-screen" class="screen">
+      <p class="badge">YOUR RESULT</p>
+      <h2>테스트 결과</h2>
+      <img id="result-image" src="" alt="결과 이미지" class="result-image" />
+      <h3 id="result-type">ENFP</h3>
+      <p id="result-title">결과 제목</p>
+      <p id="result-description">결과 설명</p>
+
+      <div class="result-detail-box">
+        <p id="result-point">장점: </p>
+        <p id="result-caution">주의할 점: </p>
+      </div>
+
+      <button id="restart-btn">다시 테스트하기</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+```
+
+---
+
+**3. 3주차 학생 배포용 `style.css`**
+
+```css
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Pretendard", sans-serif;
+  background: linear-gradient(135deg, #fff6f2, #ffe7d6);
+  color: #2b2b2b;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  max-width: 700px;
+  background: rgba(255, 255, 255, 0.94);
+  border-radius: 28px;
+  padding: 36px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+}
+
+.screen.active {
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+p {
+  line-height: 1.7;
+}
+
+.main-image {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #ffe1cc;
+  color: #c45a1b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.intro-text {
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.keyword-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.keyword-box span {
+  background: #fff;
+  border: 1px solid #ffd3b6;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.question-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #c45a1b;
+  margin-bottom: 16px;
+}
+
+.question-guide {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+button {
+  border: none;
+  border-radius: 16px;
+  padding: 15px 20px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff8a5b, #ff6b6b);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  box-shadow: 0 8px 20px rgba(255, 107, 107, 0.28);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
+.answer-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.answer-buttons button {
+  width: 100%;
+  text-align: left;
+  background: #fff7f2;
+  color: #333;
+  border: 1px solid #ffd8c2;
+  padding: 18px;
+  box-shadow: none;
+}
+
+.answer-buttons button:hover {
+  background: #ffe8db;
+}
+
+.question-header {
+  margin-bottom: 20px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background: #f3d9ca;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+#progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #ff8a5b, #ff6b6b);
+  border-radius: 999px;
+}
+
+.result-image {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  margin: 20px auto;
+  border: 6px solid #ffe0d0;
+}
+
+#result-type {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+#result-title,
+#result-description {
+  text-align: center;
+}
+
+.result-detail-box {
+  margin-top: 20px;
+  padding: 20px;
+  border-radius: 20px;
+  background: #fff7f2;
+  border: 1px solid #ffd8c2;
+}
+
+.result-detail-box p {
+  margin: 10px 0;
+}
+
+#restart-btn {
+  display: block;
+  margin: 24px auto 0;
+}
+
+@media (max-width: 640px) {
+  .screen {
+    padding: 24px;
+    border-radius: 20px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  .main-image {
+    height: 200px;
+  }
+
+  .result-image {
+    width: 140px;
+    height: 140px;
+  }
+}
+```
+
+---
+
+**4. 3주차 학생 배포용 `script.js`**
+
+```jsx
+const questions = [
+  {
+    id: 1,
+    text: "친구들과 모임에 가면 나는?",
+    options: [
+      { text: "먼저 분위기를 띄운다", type: "E" },
+      { text: "조용히 상황을 살핀다", type: "I" }
+    ]
+  },
+  {
+    id: 2,
+    text: "새로운 정보를 배울 때 나는?",
+    options: [
+      { text: "구체적인 사실이 더 중요하다", type: "S" },
+      { text: "전체적인 아이디어가 더 중요하다", type: "N" }
+    ]
+  },
+  {
+    id: 3,
+    text: "갈등이 생기면 나는?",
+    options: [
+      { text: "논리적으로 판단한다", type: "T" },
+      { text: "사람의 감정을 먼저 생각한다", type: "F" }
+    ]
+  },
+  {
+    id: 4,
+    text: "일정을 계획할 때 나는?",
+    options: [
+      { text: "계획을 세우는 게 편하다", type: "J" },
+      { text: "상황에 따라 유연하게 움직인다", type: "P" }
+    ]
+  },
+  {
+    id: 5,
+    text: "주말에 쉬는 방법은?",
+    options: [
+      { text: "사람들을 만나며 에너지를 얻는다", type: "E" },
+      { text: "혼자만의 시간을 보내며 충전한다", type: "I" }
+    ]
+  },
+  {
+    id: 6,
+    text: "과제를 할 때 나는?",
+    options: [
+      { text: "현실적이고 익숙한 방법을 선택한다", type: "S" },
+      { text: "새롭고 창의적인 방법을 떠올린다", type: "N" }
+    ]
+  },
+  {
+    id: 7,
+    text: "친구가 고민 상담을 하면?",
+    options: [
+      { text: "해결 방법부터 찾아준다", type: "T" },
+      { text: "먼저 감정을 공감해준다", type: "F" }
+    ]
+  },
+  {
+    id: 8,
+    text: "여행을 준비할 때 나는?",
+    options: [
+      { text: "일정을 미리 꼼꼼히 짠다", type: "J" },
+      { text: "즉흥적으로 움직이는 게 좋다", type: "P" }
+    ]
+  }
+];
+
+const results = {
+  ENFP: {
+    title: "열정적인 아이디어형",
+    description: "새로운 생각과 사람을 좋아하고 에너지가 넘치는 타입입니다.",
+    point: "창의적이고 밝은 분위기를 만드는 능력이 뛰어납니다.",
+    caution: "하고 싶은 일이 많아 집중력이 분산될 수 있습니다.",
+    image: "assets/result-enfp.jpg"
+  },
+  ISTJ: {
+    title: "신중한 실무형",
+    description: "책임감이 강하고 차분하게 일을 처리하는 타입입니다.",
+    point: "성실하고 꼼꼼해서 맡은 일을 안정적으로 해냅니다.",
+    caution: "너무 원칙에만 집중하면 유연함이 부족해질 수 있습니다.",
+    image: "assets/result-istj.jpg"
+  },
+  INFP: {
+    title: "감성적인 이상주의형",
+    description: "자신만의 가치관이 뚜렷하고 상상력이 풍부한 타입입니다.",
+    point: "깊은 공감 능력과 따뜻한 시선을 가지고 있습니다.",
+    caution: "상처를 쉽게 받을 수 있으니 감정 관리가 중요합니다.",
+    image: "assets/result-infp.jpg"
+  },
+  ESTJ: {
+    title: "체계적인 리더형",
+    description: "계획을 잘 세우고 현실적으로 문제를 해결하는 타입입니다.",
+    point: "리더십이 강하고 상황을 정리하는 능력이 뛰어납니다.",
+    caution: "다른 사람의 감정을 놓치지 않도록 주의해야 합니다.",
+    image: "assets/result-estj.jpg"
+  }
+};
+
+const startScreen = document.getElementById("start-screen");
+const questionScreen = document.getElementById("question-screen");
+const resultScreen = document.getElementById("result-screen");
+
+const startBtn = document.getElementById("start-btn");
+const restartBtn = document.getElementById("restart-btn");
+
+const progressText = document.getElementById("progress-text");
+const progressFill = document.getElementById("progress-fill");
+const questionText = document.getElementById("question-text");
+const answerButtons = document.getElementById("answer-buttons");
+
+const resultType = document.getElementById("result-type");
+const resultTitle = document.getElementById("result-title");
+const resultDescription = document.getElementById("result-description");
+const resultPoint = document.getElementById("result-point");
+const resultCaution = document.getElementById("result-caution");
+const resultImage = document.getElementById("result-image");
+
+let currentQuestionIndex = 0;
+let scores = {
+  E: 0,
+  I: 0,
+  S: 0,
+  N: 0,
+  T: 0,
+  F: 0,
+  J: 0,
+  P: 0
+};
+
+function showScreen(screen) {
+  startScreen.classList.remove("active");
+  questionScreen.classList.remove("active");
+  resultScreen.classList.remove("active");
+  screen.classList.add("active");
+}
+
+function resetScores() {
+  scores = {
+    E: 0,
+    I: 0,
+    S: 0,
+    N: 0,
+    T: 0,
+    F: 0,
+    J: 0,
+    P: 0
+  };
+}
+
+function startTest() {
+  currentQuestionIndex = 0;
+  resetScores();
+  showScreen(questionScreen);
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const currentQuestion = questions[currentQuestionIndex];
+
+  progressText.textContent = `${currentQuestionIndex + 1} / ${questions.length}`;
+  progressFill.style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+  questionText.textContent = currentQuestion.text;
+  answerButtons.innerHTML = "";
+
+  currentQuestion.options.forEach((option) => {
+    const button = document.createElement("button");
+    button.textContent = option.text;
+    button.addEventListener("click", () => handleAnswer(option.type));
+    answerButtons.appendChild(button);
+  });
+}
+
+function handleAnswer(type) {
+  scores[type] += 1;
+  currentQuestionIndex += 1;
+
+  if (currentQuestionIndex < questions.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function calculateMbti() {
+  const ei = scores.E >= scores.I ? "E" : "I";
+  const sn = scores.S >= scores.N ? "S" : "N";
+  const tf = scores.T >= scores.F ? "T" : "F";
+  const jp = scores.J >= scores.P ? "J" : "P";
+
+  return ei + sn + tf + jp;
+}
+
+function showResult() {
+  const mbti = calculateMbti();
+  const result = results[mbti] || {
+    title: "나만의 성향 타입",
+    description: "아직 결과 설명이 작성되지 않았습니다.",
+    point: "장점 정보가 없습니다.",
+    caution: "주의할 점 정보가 없습니다.",
+    image: "assets/default.jpg"
+  };
+
+  resultType.textContent = mbti;
+  resultTitle.textContent = result.title;
+  resultDescription.textContent = result.description;
+  resultPoint.textContent = `장점: ${result.point}`;
+  resultCaution.textContent = `주의할 점: ${result.caution}`;
+  resultImage.src = result.image;
+  resultImage.alt = `${mbti} 결과 이미지`;
+
+  showScreen(resultScreen);
+}
+
+startBtn.addEventListener("click", startTest);
+restartBtn.addEventListener("click", () => {
+  showScreen(startScreen);
+});
+```

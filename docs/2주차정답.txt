@@ -1,0 +1,604 @@
+## 과제 제출 기준
+
+이번 주 과제는 "디자인과 개성 반영"입니다.
+
+다음 조건을 만족하면 됩니다.
+
+1. 1주차의 동작하는 MBTI 테스트가 유지되어야 합니다.
+2. 시작 화면에 이미지 또는 대표 비주얼이 있어야 합니다.
+3. `style.css`를 수정하여 전체 분위기가 달라져야 합니다.
+4. 결과 화면에 결과 타입에 맞는 이미지 또는 시각 요소가 있어야 합니다.
+5. 나만의 취향이 드러나는 색감, 문구, 분위기가 반영되어야 합니다.
+
+---
+
+## 정리
+
+1주차에는 **작동하는 뼈대**를 만들었다면,
+
+2주차에는 그 뼈대 위에 **디자인과 감성**을 입히는 시간입니다.
+
+이번 주의 핵심은 단순히 "예쁘게 꾸미기"가 아닙니다.
+
+- 내 테스트의 분위기를 정해보기
+- 이미지와 색을 통해 내 취향을 표현해보기
+- 기존 코드를 조금씩 수정하면서 더 나은 결과물을 만들기
+
+즉, 이번 시간은 **코드를 내 스타일로 바꾸는 첫 경험**이라고 생각하면 됩니다.
+
+```
+
+**1. 수업용 압축 버전**
+
+```markdown
+# 2주차: 나만의 디자인 꾸미기
+
+## 이번 주 목표
+1주차에 만든 MBTI 테스트 뼈대에 이미지와 스타일을 추가해 나만의 개성이 드러나는 페이지로 발전시킵니다.
+
+## 이번 주에 할 일
+1. 시작 화면에 대표 이미지 넣기
+2. 배경색, 버튼, 카드 스타일 바꾸기
+3. 질문 화면을 더 보기 좋게 꾸미기
+4. 결과 화면에 결과 이미지 넣기
+5. 결과 데이터에 이미지 정보 추가하기
+
+## 수정할 파일
+- `index.html`
+- `style.css`
+- `script.js`
+
+## 핵심 수정 포인트
+
+### 1. 시작 화면 꾸미기
+- 대표 이미지 추가
+- 소개 문구 추가
+- 해시태그/키워드 문구 넣기
+
+### 2. 질문 화면 꾸미기
+- 질문 제목 강조
+- 진행률 바 색상 변경
+- 답안 버튼을 카드처럼 보이게 만들기
+
+### 3. 결과 화면 꾸미기
+- 결과 이미지 추가
+- 결과 제목과 설명을 더 눈에 띄게 배치하기
+
+### 4. script.js 수정
+- `results` 데이터에 `image` 속성 추가
+- `showResult()`에서 결과 이미지 출력
+
+## 체크리스트
+- 시작 화면에 이미지가 있나요?
+- 버튼과 배경이 바뀌었나요?
+- 질문 화면이 보기 편해졌나요?
+- 결과 이미지가 잘 나오나요?
+- 전체 페이지에 내 취향이 드러나나요?
+
+## 과제 제출 기준
+- 1주차 기능이 그대로 동작해야 합니다.
+- 시작 화면과 결과 화면에 시각 요소가 추가되어야 합니다.
+- CSS를 수정해 전체 분위기가 달라져야 합니다.
+- 나만의 개성이 드러나야 합니다.
+```
+
+**2.index.html 완성본**
+
+```html
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>아크의 MBTI 테스트</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section id="start-screen" class="screen active">
+      <img src="assets/main.jpg" alt="MBTI 메인 이미지" class="main-image" />
+
+      <p class="badge">MY CUSTOM TEST</p>
+      <h1>나만의 MBTI 테스트</h1>
+      <p class="intro-text">
+        질문에 답하고, 내 취향과 성향이 담긴 결과를 확인해보세요.
+      </p>
+
+      <div class="keyword-box">
+        <span>#감성적인</span>
+        <span>#재미있는</span>
+        <span>#나다운</span>
+      </div>
+
+      <button id="start-btn">테스트 시작하기</button>
+    </section>
+
+    <section id="question-screen" class="screen">
+      <p class="question-label">QUESTION</p>
+
+      <div class="question-header">
+        <p id="progress-text">1 / 10</p>
+        <div class="progress-bar">
+          <div id="progress-fill"></div>
+        </div>
+      </div>
+
+      <h2 id="question-text">질문이 들어갈 자리</h2>
+      <p class="question-guide">가장 나답다고 생각하는 선택지를 골라보세요.</p>
+
+      <div id="answer-buttons" class="answer-buttons"></div>
+    </section>
+
+    <section id="result-screen" class="screen">
+      <p class="badge">YOUR RESULT</p>
+      <h2>테스트 결과</h2>
+
+      <img id="result-image" src="" alt="결과 이미지" class="result-image" />
+
+      <h3 id="result-type">ENFP</h3>
+      <p id="result-title">결과 제목</p>
+      <p id="result-description">결과 설명</p>
+
+      <button id="restart-btn">다시 테스트하기</button>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
+```
+
+**3. `style.css` 완성본**
+
+```css
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: "Pretendard", sans-serif;
+  background: linear-gradient(135deg, #fff6f2, #ffe7d6);
+  color: #2b2b2b;
+}
+
+.app {
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px;
+}
+
+.screen {
+  display: none;
+  width: 100%;
+  max-width: 680px;
+  background: rgba(255, 255, 255, 0.92);
+  border-radius: 28px;
+  padding: 36px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+}
+
+.screen.active {
+  display: block;
+}
+
+h1,
+h2,
+h3 {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+h2 {
+  font-size: 28px;
+  margin-bottom: 12px;
+}
+
+p {
+  line-height: 1.7;
+}
+
+.main-image {
+  width: 100%;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 20px;
+  margin-bottom: 20px;
+}
+
+.badge {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #ffe1cc;
+  color: #c45a1b;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.intro-text {
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.keyword-box {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.keyword-box span {
+  background: #fff;
+  border: 1px solid #ffd3b6;
+  border-radius: 999px;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+
+.question-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: #c45a1b;
+  margin-bottom: 16px;
+}
+
+.question-guide {
+  color: #666;
+  margin-bottom: 20px;
+}
+
+button {
+  border: none;
+  border-radius: 16px;
+  padding: 15px 20px;
+  cursor: pointer;
+  background: linear-gradient(135deg, #ff8a5b, #ff6b6b);
+  color: white;
+  font-size: 16px;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+  box-shadow: 0 8px 20px rgba(255, 107, 107, 0.28);
+}
+
+button:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
+.answer-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.answer-buttons button {
+  width: 100%;
+  text-align: left;
+  background: #fff7f2;
+  color: #333;
+  border: 1px solid #ffd8c2;
+  padding: 18px;
+  box-shadow: none;
+}
+
+.answer-buttons button:hover {
+  background: #ffe8db;
+}
+
+.question-header {
+  margin-bottom: 20px;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background: #f3d9ca;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+#progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #ff8a5b, #ff6b6b);
+  border-radius: 999px;
+}
+
+.result-image {
+  width: 180px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  margin: 20px auto;
+  border: 6px solid #ffe0d0;
+}
+
+#result-type {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+#result-title,
+#result-description {
+  text-align: center;
+}
+
+#restart-btn {
+  display: block;
+  margin: 24px auto 0;
+}
+
+@media (max-width: 640px) {
+  .screen {
+    padding: 24px;
+    border-radius: 20px;
+  }
+
+  h1 {
+    font-size: 28px;
+  }
+
+  h2 {
+    font-size: 24px;
+  }
+
+  .main-image {
+    height: 200px;
+  }
+}
+```
+
+**4. `script.js` 2주차 완성 예시**
+
+```jsx
+const questions = [
+  // E-I: 에너지의 방향
+  {
+    id: 1,
+    text: "급식실에 도착했을 때 나의 모습은?",
+    options: [
+      { text: "주변 친구들과 메뉴에 대해 떠들며 활기차게 입장한다.", type: "E" },
+      { text: "이어폰을 끼거나 조용히 줄을 서며 혼자만의 메뉴 음미 시간을 갖는다.", type: "I" }
+    ]
+  },
+  {
+    id: 2,
+    text: "오늘 급식이 역대급으로 맛있을 때 나는?",
+    options: [
+      { text: "옆자리 친구나 앞뒤 사람에게 '오늘 진짜 대박이지 않냐?'라며 말을 건다.", type: "E" },
+      { text: "속으로 '와, 대박...'이라고 생각하며 조용히 식사에 집중한다.", type: "I" }
+    ]
+  },
+  {
+    id: 3,
+    text: "식사 후 휴식 시간에 나는?",
+    options: [
+      { text: "매점에 가거나 운동장에서 친구들과 어울리며 에너지를 충전한다.", type: "E" },
+      { text: "교실 내 자리에 앉아 조용히 쉬면서 남은 점심시간을 보낸다.", type: "I" }
+    ]
+  },
+  // S-N: 인식의 방식
+  {
+    id: 4,
+    text: "식단표를 확인할 때 내가 주로 보는 것은?",
+    options: [
+      { text: "메인 반찬의 종류, 칼로리, 정확한 메뉴 명칭을 확인한다.", type: "S" },
+      { text: "메뉴 이름만 보고도 입안에 퍼질 맛과 식감을 상상해 본다.", type: "N" }
+    ]
+  },
+  {
+    id: 5,
+    text: "급식 모니터링단이 되어 '급식 개선안'을 낼 때?",
+    options: [
+      { text: "잔반량을 줄이기 위해 선호 메뉴의 배식량을 늘리자는 현실적인 대안을 낸다.", type: "S" },
+      { text: "미슐랭 스타 셰프 초청의 날처럼 새롭고 파격적인 테마 급식을 제안한다.", type: "N" }
+    ]
+  },
+  {
+    id: 6,
+    text: "새로운 퓨전 요리가 급식으로 나왔을 때?",
+    options: [
+      { text: "들어간 재료가 무엇인지, 조리법이 무엇인지 구체적으로 파악하며 먹는다.", type: "S" },
+      { text: "이 메뉴가 개발된 배경이나 영양사 선생님의 의도를 추측해 본다.", type: "N" }
+    ]
+  },
+  // T-F: 판단의 근거
+  {
+    id: 7,
+    text: "영양사 선생님께 급식 건의를 할 때 나의 방식은?",
+    options: [
+      { text: "단백질 함량이 부족하고 조리 온도가 낮다며 논리적으로 설명한다.", type: "T" },
+      { text: "선생님 고생 많으시지만 오늘 고기가 조금 질겨서 학생들이 슬퍼한다고 말한다.", type: "F" }
+    ]
+  },
+  {
+    id: 8,
+    text: "친구가 '오늘 급식 진짜 맛없다'라고 투덜댈 때 나의 반응은?",
+    options: [
+      { text: "단가가 낮거나 조리법상 어쩔 수 없었을 것이라며 이유를 분석한다.", type: "T" },
+      { text: "맞아, 기대했는데 너무 아쉽다며 이따 매점에 가자고 맞장구친다.", type: "F" }
+    ]
+  },
+  {
+    id: 9,
+    text: "급식 만족도 설문조사에 참여할 때?",
+    options: [
+      { text: "객관적인 기준(간, 온도, 구성)에 따라 냉정하게 점수를 매긴다.", type: "T" },
+      { text: "고생하시는 급식실 분들을 생각해서 조금 더 후하게 점수를 준다.", type: "F" }
+    ]
+  },
+  // J-P: 생활 양식
+  {
+    id: 10,
+    text: "급식 먹으러 가는 나의 타이밍은?",
+    options: [
+      { text: "종 치자마자 달려갈 수 있게 미리 모든 준비를 끝내놓는다.", type: "J" },
+      { text: "상황 봐서 줄이 좀 줄어들었을 때 천천히 가거나 기분에 따라 움직인다.", type: "P" }
+    ]
+  },
+  {
+    id: 11,
+    text: "배식을 받을 때 나의 태도는?",
+    options: [
+      { text: "내가 먹을 양과 식판의 구역을 미리 정해두고 정갈하게 담는다.", type: "J" },
+      { text: "그날그날 끌리는 반찬 위주로 자유롭게 담거나 섞여도 신경 쓰지 않는다.", type: "P" }
+    ]
+  },
+  {
+    id: 12,
+    text: "급식 테마(예: 채식의 날) 공지를 봤을 때?",
+    options: [
+      { text: "미리 식단을 파악하고 그에 맞춰 하루의 컨디션을 계획한다.", type: "J" },
+      { text: "급식실 문 앞에 가서야 아 오늘 채식날이었지 하고 즉흥적으로 대응한다.", type: "P" }
+    ]
+  }
+];
+
+const results = {
+  ISTJ: { title: "철저한 검식관", description: "메뉴의 정석과 규칙을 중시하며 정확한 맛 평가에 능합니다.", image: "assets/istj.jpg" },
+  ISFJ: { title: "급식실의 수호자", description: "영양사님의 노고를 가장 먼저 알아주는 배려심 깊은 타입입니다.", image: "assets/isfj.jpg" },
+  INFJ: { title: "급식 철학가", description: "급식 한 끼에서 삶의 의미와 영양의 조화를 찾는 통찰가입니다.", image: "assets/infj.jpg" },
+  INTJ: { title: "급식 전략가", description: "최단 루트와 영양 효율을 계산하여 식사하는 분석가입니다.", image: "assets/intj.jpg" },
+  ISTP: { title: "미식 효율러", description: "말없이 맛의 핵심만 파악하며 상황 적응력이 뛰어납니다.", image: "assets/istp.jpg" },
+  ISFP: { title: "식판의 예술가", description: "급식의 비주얼과 색감을 즐기며 자유로운 미적 감각을 가졌습니다.", image: "assets/isfp.jpg" },
+  INFP: { title: "감성 시식가", description: "급식 메뉴에서 추억과 감성을 느끼는 낭만적인 타입입니다.", image: "assets/infp.jpg" },
+  INTP: { title: "급식 연구원", description: "성분표와 조리 원리를 궁금해하는 논리적이고 실험적인 입맛의 소유자입니다.", image: "assets/intp.jpg" },
+  ESTP: { title: "급식 1등 돌격대", description: "종 치자마자 급식실에 1등으로 도착하는 순발력의 대가입니다.", image: "assets/estp.jpg" },
+  ESFP: { title: "급식실 비타민", description: "주변 분위기를 밝게 만들며 리액션이 풍부한 미식가입니다.", image: "assets/esfp.jpg" },
+  ENFP: { title: "메뉴 발명가", description: "새로운 퓨전 메뉴에 환호하며 창의적인 아이디어가 넘칩니다.", image: "assets/enfp.jpg" },
+  ENTP: { title: "급식 비평가", description: "급식의 문제점을 유쾌하게 지적하며 토론을 즐기는 타입입니다.", image: "assets/entp.jpg" },
+  ESTJ: { title: "급식 질서 반장", description: "줄 서기와 규칙을 철저히 지키며 체계적으로 식사합니다.", image: "assets/estj.jpg" },
+  ESFJ: { title: "배식의 정", description: "친구들에게 반찬을 나눠주며 유대감을 느끼는 따뜻한 타입입니다.", image: "assets/esfj.jpg" },
+  ENFJ: { title: "급식 모니터링 단장", description: "모두가 즐거운 급식 시간을 위해 앞장서는 공감형 리더입니다.", image: "assets/enfj.jpg" },
+  ENTJ: { title: "급식 혁신가", description: "급식 시스템의 효율성을 추구하며 결단력이 강한 타입입니다.", image: "assets/entj.jpg" }
+};
+
+const startScreen = document.getElementById("start-screen");
+const questionScreen = document.getElementById("question-screen");
+const resultScreen = document.getElementById("result-screen");
+
+const startBtn = document.getElementById("start-btn");
+const restartBtn = document.getElementById("restart-btn");
+
+const progressText = document.getElementById("progress-text");
+const progressFill = document.getElementById("progress-fill");
+const questionText = document.getElementById("question-text");
+const answerButtons = document.getElementById("answer-buttons");
+
+const resultType = document.getElementById("result-type");
+const resultTitle = document.getElementById("result-title");
+const resultDescription = document.getElementById("result-description");
+const resultImage = document.getElementById("result-image");
+
+let currentQuestionIndex = 0;
+let scores = {
+  E: 0,
+  I: 0,
+  S: 0,
+  N: 0,
+  T: 0,
+  F: 0,
+  J: 0,
+  P: 0
+};
+
+function showScreen(screen) {
+  startScreen.classList.remove("active");
+  questionScreen.classList.remove("active");
+  resultScreen.classList.remove("active");
+  screen.classList.add("active");
+}
+
+function resetScores() {
+  scores = {
+    E: 0,
+    I: 0,
+    S: 0,
+    N: 0,
+    T: 0,
+    F: 0,
+    J: 0,
+    P: 0
+  };
+}
+
+function startTest() {
+  currentQuestionIndex = 0;
+  resetScores();
+  showScreen(questionScreen);
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const currentQuestion = questions[currentQuestionIndex];
+
+  progressText.textContent = `${currentQuestionIndex + 1} / ${questions.length}`;
+  progressFill.style.width = `${((currentQuestionIndex + 1) / questions.length) * 100}%`;
+  questionText.textContent = currentQuestion.text;
+  answerButtons.innerHTML = "";
+
+  currentQuestion.options.forEach((option) => {
+    const button = document.createElement("button");
+    button.textContent = option.text;
+    button.addEventListener("click", () => handleAnswer(option.type));
+    answerButtons.appendChild(button);
+  });
+}
+
+function handleAnswer(type) {
+  scores[type] += 1;
+  currentQuestionIndex += 1;
+
+  if (currentQuestionIndex < questions.length) {
+    renderQuestion();
+  } else {
+    showResult();
+  }
+}
+
+function calculateMbti() {
+  const ei = scores.E >= scores.I ? "E" : "I";
+  const sn = scores.S >= scores.N ? "S" : "N";
+  const tf = scores.T >= scores.F ? "T" : "F";
+  const jp = scores.J >= scores.P ? "J" : "P";
+
+  return ei + sn + tf + jp;
+}
+
+function showResult() {
+  const mbti = calculateMbti();
+  const result = results[mbti] || {
+    title: "나만의 성향 타입",
+    description: "아직 결과 설명이 작성되지 않았습니다.",
+    image: "assets/default.jpg"
+  };
+
+  resultType.textContent = mbti;
+  resultTitle.textContent = result.title;
+  resultDescription.textContent = result.description;
+  resultImage.src = result.image;
+  resultImage.alt = `${mbti} 결과 이미지`;
+
+  showScreen(resultScreen);
+}
+
+startBtn.addEventListener("click", startTest);
+
+restartBtn.addEventListener("click", () => {
+  showScreen(startScreen);
+});
+```

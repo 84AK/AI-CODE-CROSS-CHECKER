@@ -9,10 +9,10 @@ import { isNameMatch, NAME_MAP } from './utils/nameMapper'
 import { motion, AnimatePresence } from 'framer-motion'
 
 function App() {
-  const [apiKey, setApiKey] = useState('')
-  const [gasUrl, setGasUrl] = useState('')
-  const [folderId, setFolderId] = useState('')
-  const [showSettings, setShowSettings] = useState(false)
+  const [apiKey, setApiKey] = useState(import.meta.env.VITE_GEMINI_API_KEY || localStorage.getItem('gemini_api_key') || '')
+  const [gasUrl, setGasUrl] = useState(import.meta.env.VITE_GAS_URL || localStorage.getItem('gas_url') || '')
+  const [folderId, setFolderId] = useState(import.meta.env.VITE_DRIVE_FOLDER_ID || localStorage.getItem('drive_folder_id') || '')
+  const [showSettings, setShowSettings] = useState(!(import.meta.env.VITE_GEMINI_API_KEY || localStorage.getItem('gemini_api_key')))
   const [selectedWeek, setSelectedWeek] = useState('1주차')
   
   const [viewMode, setViewMode] = useState('individual')
@@ -35,15 +35,32 @@ function App() {
   const excelInputRef = useRef(null)
 
   useEffect(() => {
-    const key = localStorage.getItem('gemini_api_key')
-    const gUrl = localStorage.getItem('gas_url')
-    const fId = localStorage.getItem('drive_folder_id')
-    
-    if (key) setApiKey(key)
-    if (gUrl) setGasUrl(gUrl)
-    if (fId) setFolderId(fId)
-    
-    if (!key) setShowSettings(true)
+    // 자동 명단 로드 (public 폴더에 있는 파일)
+    const loadDefaultRoster = async () => {
+      try {
+        const res = await fetch('/original_roster_126.xlsx')
+        if (res.ok) {
+          const blob = await res.blob()
+          const file = new File([blob], 'original_roster_126.xlsx', { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
+          const rosterData = await parseRosterFromExcel(file)
+          const newRoster = rosterData.map((item, index) => ({
+            id: `std_${Date.now()}_${index}`,
+            name: item.name,
+            classGroup: item.classGroup,
+            status: 'none',
+            zipData: null,
+            feedback: null,
+            rating: null,
+            rawRow: item.rawRow
+          }))
+          setRoster(newRoster)
+          console.log(`✅ 관리자 모드: 기본 명단(${newRoster.length}명) 자동 로드 완료`)
+        }
+      } catch (err) {
+        console.error('기본 명단 자동 로드 실패:', err)
+      }
+    }
+    loadDefaultRoster()
   }, [])
 
   useEffect(() => {

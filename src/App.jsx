@@ -6,6 +6,7 @@ import { evaluateStudentWork } from './utils/aiEvaluator'
 import { parseRosterFromExcel } from './utils/excelParser'
 import { fetchDriveFiles, syncRosterWithDrive, fetchFileFromDrive } from './utils/driveHelper'
 import { isNameMatch, NAME_MAP } from './utils/nameMapper'
+import { FIXED_ROSTER, normalizeClassKey } from './utils/rosterFixedData'
 import { motion, AnimatePresence } from 'framer-motion'
 
 function App() {
@@ -43,18 +44,41 @@ function App() {
           const blob = await res.blob()
           const file = new File([blob], 'original_roster_126.xlsx', { type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet' })
           const rosterData = await parseRosterFromExcel(file)
-          const newRoster = rosterData.map((item, index) => ({
-            id: `std_${Date.now()}_${index}`,
-            name: item.name,
-            classGroup: item.classGroup,
-            status: 'none',
-            zipData: null,
-            feedback: null,
-            rating: null,
-            rawRow: item.rawRow
-          }))
+          
+          // 4개 반으로 필터링 및 이름 동기화 로직
+          const newRoster = [];
+          const classBuckets = {}; // { classNum: [studentRow] }
+          
+          rosterData.forEach(item => {
+            const classNum = normalizeClassKey(item.classGroup);
+            if (FIXED_ROSTER[classNum]) {
+              if (!classBuckets[classNum]) classBuckets[classNum] = [];
+              classBuckets[classNum].push(item);
+            }
+          });
+
+          // 각 반별로 순서대로 이름을 동기화
+          Object.keys(FIXED_ROSTER).forEach(classNum => {
+            const fixedNames = FIXED_ROSTER[classNum];
+            const currentStudents = classBuckets[classNum] || [];
+            
+            fixedNames.forEach((correctName, idx) => {
+              const originalItem = currentStudents[idx] || { rawRow: {} };
+              newRoster.push({
+                id: `std_${Date.now()}_${classNum}_${idx}`,
+                name: correctName,
+                classGroup: `2학년 ${classNum}반`,
+                status: 'none',
+                zipData: null,
+                feedback: null,
+                rating: null,
+                rawRow: originalItem.rawRow
+              });
+            });
+          });
+
           setRoster(newRoster)
-          console.log(`✅ 관리자 모드: 기본 명단(${newRoster.length}명) 자동 로드 완료`)
+          console.log(`✅ 관리자 모드: 확정 명단(${newRoster.length}명) 동기화 완료`)
         }
       } catch (err) {
         console.error('기본 명단 자동 로드 실패:', err)
@@ -99,18 +123,39 @@ function App() {
     if (!file) return
     try {
       const rosterData = await parseRosterFromExcel(file)
-      const newRoster = rosterData.map((item, index) => ({
-        id: `std_${Date.now()}_${index}`,
-        name: item.name,
-        classGroup: item.classGroup,
-        status: 'none',
-        zipData: null,
-        feedback: null,
-        rating: null,
-        rawRow: item.rawRow
-      }))
+      
+      const newRoster = [];
+      const classBuckets = {};
+      
+      rosterData.forEach(item => {
+        const classNum = normalizeClassKey(item.classGroup);
+        if (FIXED_ROSTER[classNum]) {
+          if (!classBuckets[classNum]) classBuckets[classNum] = [];
+          classBuckets[classNum].push(item);
+        }
+      });
+
+      Object.keys(FIXED_ROSTER).forEach(classNum => {
+        const fixedNames = FIXED_ROSTER[classNum];
+        const currentStudents = classBuckets[classNum] || [];
+        
+        fixedNames.forEach((correctName, idx) => {
+          const originalItem = currentStudents[idx] || { rawRow: {} };
+          newRoster.push({
+            id: `std_${Date.now()}_${classNum}_${idx}`,
+            name: correctName,
+            classGroup: `2학년 ${classNum}반`,
+            status: 'none',
+            zipData: null,
+            feedback: null,
+            rating: null,
+            rawRow: originalItem.rawRow
+          });
+        });
+      });
+
       setRoster(newRoster)
-      alert(`${newRoster.length}명의 명단과 제출 기록이 로드되었습니다.`)
+      alert(`${newRoster.length}명의 명단이 확정 명단으로 동기화되었습니다.`)
     } catch (err) {
       alert(`명단 로드 실패: ${err.message}`)
     }
@@ -206,6 +251,17 @@ function App() {
       if (fileName.endsWith('.zip')) {
         const zipResult = await processZipFile(blob);
         setRoster(prev => prev.map(s => s.id === student.id ? { ...s, zipData: zipResult } : s));
+      } else if (fileName.endsWith('.html') || fileName.endsWith('.htm')) {
+        const text = await blob.text();
+        const htmlBlob = new Blob([text], { type: 'text/html' });
+        const previewUrl = URL.createObjectURL(htmlBlob);
+        setRoster(prev => prev.map(s => s.id === student.id ? {
+          ...s,
+          zipData: {
+            previewUrl: previewUrl,
+            combinedCode: text
+          }
+        } : s));
       } else {
         const text = await blob.text();
         setRoster(prev => prev.map(s => s.id === student.id ? { 
